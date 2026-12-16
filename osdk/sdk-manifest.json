@@ -1,0 +1,94 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.com-junkawasaki-effect-actor-v1",
+  "ontologyApiName": "comJunkawasakiEffectActor",
+  "ontologySha256": "45e3259f7a92109922337507515affed6f9d7cc4fc3ee4e18cc80f305272ee80",
+  "ontologyMetadataSha256": "ad403be9b51a455361b1bc467bddfb0133798d6a4674d977ba28b058d119870e",
+  "sdkTreeSha256": "abcebe687b2546222fd96e5d7acd92a16d1c5a7f04c5927cdd81be4bcbcc2f4d",
+  "fileCount": 21,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "4ad9af8ffeac94f90bc7f69672187546df004286fed978708f4504189d142192"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "1097a98a98d0a7b072c89a32b0c489124d822a25cf9457b1b5f8739c4115d882"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "e0e28a3260334ac20802cea43be194c821f8865e15b84de177bfe4c3c6a4bcb8"
+    },
+    {
+      "path": "sdk/ontology/actions/deliverMessage.ts",
+      "sha256": "02efdf7bc98d7a441fb1ed5d63d9448f8ff4afe4eb83d170f1c751f9848701a0"
+    },
+    {
+      "path": "sdk/ontology/actions/flushMailbox.ts",
+      "sha256": "6b30064432bd24f533a567de2f3e5e7327588229763f6f408323a7e689a45c1d"
+    },
+    {
+      "path": "sdk/ontology/actions/restartActor.ts",
+      "sha256": "c9ad7d38f697ce6e4040a984845c9f303eeea6fa2dfab2a0a6302a345e92d8d0"
+    },
+    {
+      "path": "sdk/ontology/actions/spawnActor.ts",
+      "sha256": "4e7d9d8e32b9cf2b3b297b76ba11b1a3efe69d0b6224a91a13bc67928970094e"
+    },
+    {
+      "path": "sdk/ontology/actions/terminateSystem.ts",
+      "sha256": "abc8b32697d3d2bd009e0b92c968f095da9b6d0aa2e89c1a3954e09201446e1b"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "47239d6c2fbbf0589f7e34e43201a652224aa6e8ca9387e40fcd76a5b7c152db"
+    },
+    {
+      "path": "sdk/ontology/objects/ActorRef.ts",
+      "sha256": "f5dd625e46f7be5cf3f53b522c200c90376f70c69f7e4f3716c647321a63b586"
+    },
+    {
+      "path": "sdk/ontology/objects/ActorSystem.ts",
+      "sha256": "56ad3908713fd2a752d3609d622dbf3471b30022e5131bc5fc9b250b647ca84a"
+    },
+    {
+      "path": "sdk/ontology/objects/Mailbox.ts",
+      "sha256": "66dcae77341fcd6bea8bd3bd09bc034176f47a2efe9c8e8e3b5a981d5bcbc6f1"
+    },
+    {
+      "path": "sdk/ontology/objects/Message.ts",
+      "sha256": "4bff0e8c6475a8cade1b52f881ba6365ca7010496ef46503d6cfcb1fc7e2ed4d"
+    },
+    {
+      "path": "sdk/ontology/objects/Persistence.ts",
+      "sha256": "c69bdee74ee925e72176ba70b10a1caf20de4b356f4e202acb88f81280edf01a"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "1cb9b281c343e94b43032dc0d649b43483cea2454eccc620621110ab5ea03699"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "168d29092256cb904153c9bd6b949cb60f15b224345685b896e2d4bda0f56f30"
+    },
+    {
+      "path": "sdk/ontology/objects/Supervisor.ts",
+      "sha256": "d680cbbcdc7182c1aaba3963aee8727a369a8b1467a23d2c007b37816a59646f"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

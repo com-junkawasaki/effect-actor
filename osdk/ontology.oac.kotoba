@@ -1,0 +1,136 @@
+; Pure Kotoba S-form Companion Ontology for com-junkawasaki/effect-actor
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology com.junkawasaki.effectactor.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "com-junkawasaki/effect-actor")
+  (:iri-base "https://itonami.cloud/ns/effect-actor#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :effect-actor/ActorRef
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :effect-actor/entityId)
+    (:required [:effect-actor/entityId :effect-actor/actorPath :effect-actor/isActive :effect-actor/statusLabel])
+    (:invariant "An ActorRef with isActive=false must have been previously active and its termination must be recorded.")
+    (:meaning "Enforces that an actor transitions only through valid lifecycle states (spawning, running, stopping, terminated)."))
+
+  (class :effect-actor/ActorSystem
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :effect-actor/entityId)
+    (:required [:effect-actor/entityId :effect-actor/systemName :effect-actor/isTerminated :effect-actor/startedAt])
+    (:invariant "pendingCount must never exceed capacity; overflow triggers backpressure or rejection.")
+    (:meaning "Guards against resource exhaustion by enforcing capacity limits on message queues."))
+
+  (class :effect-actor/Mailbox
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :effect-actor/entityId)
+    (:required [:effect-actor/entityId :effect-actor/capacity :effect-actor/pendingCount :effect-actor/isOverflowing])
+    (:invariant "All monitoredActorRefs under a Supervisor must conform to the supervisor's declared strategy.")
+    (:meaning "Ensures that supervision strategies are applied consistently to child actors under a supervisor."))
+
+  (class :effect-actor/Message
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :effect-actor/entityId)
+    (:required [:effect-actor/entityId :effect-actor/messageType :effect-actor/payloadSize :effect-actor/sentAt])
+    (:invariant "Once sentAt is set, payloadSize and messageType must remain unchanged.")
+    (:meaning "Prevents mutation of dispatched messages to maintain type-safe guarantees."))
+
+  (class :effect-actor/Supervisor
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :effect-actor/entityId)
+    (:required [:effect-actor/entityId :effect-actor/strategy :effect-actor/maxRetries :effect-actor/lastRestartAt])
+    (:invariant "lastSnapshotAt must be greater than or equal to the timestamp of the most recent event.")
+    (:meaning "Maintains consistency between event logs and snapshots for event-sourced actors."))
+
+  (class :effect-actor/Persistence
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :effect-actor/entityId)
+    (:required [:effect-actor/entityId :effect-actor/storageBackend :effect-actor/snapshotInterval :effect-actor/lastSnapshotAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A persistence module enabling event-sourced or snapshot-based state storage for actors."))
+
+  (relation :effect-actor/systemContainsActor
+    (:from :effect-actor/ActorSystem)
+    (:to :effect-actor/ActorRef)
+    (:foreign-key :effect-actor/entityId))
+
+  (relation :effect-actor/actorHasMailbox
+    (:from :effect-actor/ActorRef)
+    (:to :effect-actor/Mailbox)
+    (:foreign-key :effect-actor/entityId))
+
+  (relation :effect-actor/actorReceivesMessage
+    (:from :effect-actor/Message)
+    (:to :effect-actor/ActorRef)
+    (:foreign-key :effect-actor/entityId))
+
+  (relation :effect-actor/supervisorMonitorsActor
+    (:from :effect-actor/Supervisor)
+    (:to :effect-actor/ActorRef)
+    (:foreign-key :effect-actor/entityId))
+
+  (relation :effect-actor/actorUsesPersistence
+    (:from :effect-actor/ActorRef)
+    (:to :effect-actor/Persistence)
+    (:foreign-key :effect-actor/entityId))
+
+  (cross-relation :effect-actor/effectActorToRepositoryAnchor
+    (:from :effect-actor/ActorRef)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :effect-actor/repositoryAnchorId))
+
+  (cross-relation :effect-actor/effectActorToCanonicalParent
+    (:from :effect-actor/ActorRef)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :effect-actor/canonicalTargetId))
+
+  (action :effect-actor/spawn-actor
+    (:target :effect-actor/ActorRef)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new actor instance within the actor system under a given supervisor path."))
+
+  (action :effect-actor/deliver-message
+    (:target :effect-actor/Message)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Dispatches a message to the target actor's mailbox with timeout protection."))
+
+  (action :effect-actor/restart-actor
+    (:target :effect-actor/ActorRef)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Restarts a failed actor using the supervisor's recovery strategy with exponential backoff."))
+
+  (action :effect-actor/terminate-system
+    (:target :effect-actor/ActorSystem)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Gracefully shuts down the actor system, stopping all supervised actors and flushing mailboxes."))
+
+  (action :effect-actor/flush-mailbox
+    (:target :effect-actor/Mailbox)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Processes all pending messages in the mailbox up to the current capacity limit."))
+
+)
